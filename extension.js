@@ -116,10 +116,17 @@ async function plan() {
 		);
 		
 	const sr = path.join(root, "cli", "servers"),
-		lru = path.join(sr, "lru.json");
-	if ((await exists(sr)) && (await exists(lru))) {
-		let keepVersions = [];
-		try {
+		bin = path.join(root, "bin");/*,
+		lru = path.join(sr, "lru.json");*/
+
+	/*if ((await exists(sr)) && (await exists(lru)))
+		await add(lru, t("oldServer"));*/
+
+	const infos = vscode.env.appRoot.split(/\\|\//);
+
+	let keepVersions = [];
+		//let keepVersions = [infos[infos.length - 1]];
+		/*try {
 			for (const s of JSON.parse(await fs.readFile(lru, "utf8"))) {
 				for (const h of s.match(/[0-9a-f]{40}/gi) || []) {
 					keepVersions.push(h);
@@ -127,7 +134,15 @@ async function plan() {
 			}
 		} catch (e) {
 			throw Error(t("lruUnreadable", e.message));
-		}
+		}*/
+
+		for (const s of infos) {
+			const ver = s.split("-");
+				if(ver[ver.length - 1].match(/[0-9a-f]{40}/gi)) {
+					
+					keepVersions.push(ver[ver.length - 1]);
+				}
+			}
 		
 		if (keepVersions.length){
 			for (const n of await fs.readdir(root))
@@ -135,12 +150,23 @@ async function plan() {
 					await add(path.join(root, n), t("cliLog"));
 			
 			if (c.get("cleanOldServers", true)) {
-				for (const n of await fs.readdir(sr)) {
-					if (n === "lru.json" || n === ".locks") 
-						continue;
-					
-					if (!keepVersions.some(el => n.includes(el)))
-						await add(path.join(sr, n), t("oldServer"));
+				if(await exists(sr)){
+					for (const n of await fs.readdir(sr)) {
+						/*if (n === "lru.json" || n === ".locks") 
+							continue;*/
+						
+						if (!keepVersions.some(el => n.includes(el)))
+							await add(path.join(sr, n), t("oldServer"));
+					}
+				}
+				
+				if(await exists(bin)){
+					for (const n of await fs.readdir(bin)) {
+						/*if (n === "lru.json" || n === ".locks") 
+							continue;*/
+						if (!keepVersions.some(el => n.includes(el)))
+							await add(path.join(bin, n), t("oldServer"));
+					}
 				}
 				
 				for (const n of await fs.readdir(root))
@@ -148,8 +174,8 @@ async function plan() {
 						await add(path.join(root, n), t("cliLog"));
 			}
 		}
-	} else 
-		out.appendLine(t("lruMissing"));
+	/*} else 
+		out.appendLine(t("lruMissing"));*/
 	
 	const er = path.join(root, "extensions");
 	if (await exists(er)) {
@@ -179,6 +205,12 @@ async function plan() {
 					
 					if(!keepExtensions.includes(d.name))
 						await add(path.join(er, d.name), t("oldExtension", d.name));
+					else if(d.name.includes("ms-python.vscode-pylance")){
+						const pylance = path.join(er, d.name);
+						for (const n of await fs.readdir(pylance))
+							if (/^core.*$/.test(n)) 
+								await add(path.join(root, n), t("oldExtension"));
+					}
 				}
 			}
 		} else 

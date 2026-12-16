@@ -15,6 +15,7 @@ const messages = {
     extensionsMissing: "extensions.json is missing: extensions versions are kept for safety.",
     temporaryInstall: "incomplete temporary installation",
     oldExtension: "old extension version: {0}",
+    history: "file history: {0}",
     userCache: "complete user cache",
     localWindowWarning:
       "This is not a remote window. The local machine would be cleaned.",
@@ -48,6 +49,7 @@ const messages = {
     extensionsMissing: "extensions.json est absent : les versions des extensions sont conservées par sécurité.",
     temporaryInstall: "installation temporaire inachevée",
     oldExtension: "ancienne version de l’extension : {0}",
+    history: "historique de fichier: {0}",
     userCache: "cache utilisateur complet",
     localWindowWarning:
       "Cette fenêtre n’est pas distante. Le nettoyage viserait la machine locale.",

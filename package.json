@@ -2,7 +2,7 @@
   "name": "remote-ssh-cleaner",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "cic-it-nancy",
   "author": {
     "name": "CIC-IT Nancy"
@@ -63,6 +63,17 @@
           "type": "boolean",
           "default": true,
           "description": "%configuration.cleanOldExtensions%"
+        },
+        "remoteSshCleaner.cleanHistory": {
+          "type": "boolean",
+          "default": true,
+          "description": "%configuration.cleanHistory%"
+        },
+        "remoteSshCleaner.cleanHistoryDuration": {
+          "type": "number",
+          "default": 0,
+		  "minimum": 0,
+          "description": "%configuration.cleanHistoryDuration%"
         },
         "remoteSshCleaner.checkOnStartup": {
           "type": "boolean",

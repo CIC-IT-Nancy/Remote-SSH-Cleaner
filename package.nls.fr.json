@@ -8,6 +8,8 @@
   "configuration.cleanDownloadedVsix": "Supprime data/CachedExtensionVSIXs.",
   "configuration.cleanOldServers": "Supprime les versions du serveur non référencées par lru.json.",
   "configuration.cleanOldExtensions": "Conserve uniquement la version la plus récente de chaque extension.",
+  "configuration.cleanHistory": "Supprime l'historique local qui dépasse la taille maximum (maxFileSize * maxFileEntries) ou est périmé.",
+  "configuration.cleanHistoryDuration": "Supprimer l'hitorique local qui dépasse XX jours (0 pour désactiver).",
   "configuration.checkOnStartup": "Vérifie au démarrage si un nettoyage est nécessaire.",
   "configuration.startupDelaySeconds": "Délai en secondes avant la vérification automatique au démarrage."
 }

@@ -45,6 +45,8 @@ Available settings:
 - `remoteSshCleaner.cleanDownloadedVsix`: Delete data/CachedExtensionVSIXs;
 - `remoteSshCleaner.cleanOldServers`: Delete server versions not referenced by lru.json;
 - `remoteSshCleaner.cleanOldExtensions`: Keep only the newest version of each extension.
+- `remoteSshCleaner.cleanHistory`: Remove too big (workbench.localHistory.maxFileSize * workbench.localHistory.maxFileEntries) or too old history files.
+- `remoteSshCleaner.cleanHistoryDuration`: Specify how many days to keep history of untouched file (0 = disabled / default)x.
 
 
 ## Dev Containers Compatibility

@@ -153,8 +153,6 @@ async function plan() {
 				const bin = path.join(root, "bin");
 				if(await exists(bin)){
 					for (const n of await fs.readdir(bin)) {
-						/*if (n === "lru.json" || n === ".locks") 
-							continue;*/
 						if (!keepVersions.some(el => n.includes(el)))
 							await add(path.join(bin, n), t("oldServer"));
 					}
@@ -198,10 +196,10 @@ async function plan() {
 					if(!keepExtensions.includes(d.name))
 						await add(path.join(er, d.name), t("oldExtension", d.name));
 					else if(d.name.startsWith("ms-python.vscode-pylance")){
-						const pylance = path.join(er, d.name);
+						const pylance = path.join(er, d.name, "dist");
 						for (const n of await fs.readdir(pylance))
 							if (/^core.*$/.test(n)) 
-								await add(path.join(root, n), t("oldExtension", 'coredump'));
+								await add(path.join(pylance, n), t("oldExtension", 'coredump'));
 					}
 				}
 			}

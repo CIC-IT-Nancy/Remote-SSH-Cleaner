@@ -72,7 +72,7 @@
         "remoteSshCleaner.cleanHistoryDuration": {
           "type": "number",
           "default": 0,
-		  "minimum": 0,
+          "minimum": 0,
           "description": "%configuration.cleanHistoryDuration%"
         },
         "remoteSshCleaner.checkOnStartup": {
@@ -94,7 +94,14 @@
     "package": "vsce package"
   },
   "devDependencies": {
-    "@vscode/vsce": "^4.1.0"
+    "@cic-it-nancy/eslint-config-typescript": "~1.0.2",
+    "@eslint/js": "~9.39.5",
+    "@types/vscode": "~1.150.0",
+    "@vscode/vsce": "~4.1.1",
+    "eslint": "~9.39.5",
+    "globals": "~17.15.0",
+    "tsc-alias": "~1.9.12",
+    "typescript": "~6.0.3"
   },
   "dependencies": {
     "@draconides/format": "^1.0.3"

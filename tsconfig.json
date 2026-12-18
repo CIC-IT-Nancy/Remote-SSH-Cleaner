@@ -9,6 +9,7 @@
             "DOM.AsyncIterable",
             "WebWorker"
         ],
+        "types": ["node"],
         "allowJs": false,
         "skipLibCheck": true,
         "allowSyntheticDefaultImports": true,

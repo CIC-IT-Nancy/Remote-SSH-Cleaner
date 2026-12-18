@@ -3,4 +3,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@cic-it-nancy/eslint-config-base@1.0.2'
   - '@cic-it-nancy/eslint-config-typescript@1.0.2'
+  - '@draconides/bytes-format@2.0.0'
+  - '@draconides/unit@2.0.0'
 nodeLinker: hoisted

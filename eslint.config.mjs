@@ -12,10 +12,12 @@ export default defineConfig({
             ...globals.node,
         },
         parserOptions: {
-            project: ['./tsconfig.eslint.json'],
+            project: ['./tsconfig.eslint.json', './tsconfig.json'],
             tsconfigRootDir: import.meta.dirname,
         },
     },
     plugins: {},
-    rules: {},
+    rules: {
+        'import/no-unresolved': 'off',
+    },
 });

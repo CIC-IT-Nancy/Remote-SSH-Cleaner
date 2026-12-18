@@ -19,11 +19,38 @@
   "engines": {
     "vscode": "^1.90.0"
   },
-  "icon": "icon.png",
+  "icon": "assets/icon.png",
   "categories": [
     "Other"
   ],
-  "main": "./extension.js",
+  "scripts": {
+    "compile": "tsc -p ./tsconfig.json && tsc-alias -p ./tsconfig.json",
+    "vscode:prepublish": "pnpm run compile",
+    "package": "vsce package"
+  },
+  "files": [
+    "lib/**",
+    "assets/**",
+    "package.nls.json",
+    "package.nls.fr.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./lib/extension.js",
+  "devDependencies": {
+    "@cic-it-nancy/eslint-config-typescript": "~1.0.2",
+    "@eslint/js": "~9.39.5",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "~4.1.1",
+    "eslint": "~9.39.5",
+    "globals": "~17.15.0",
+    "tsc-alias": "~1.9.12",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@draconides/bytes-format": "~2.0.0"
+  },
   "extensionKind": [
     "workspace"
   ],
@@ -72,7 +99,7 @@
         "remoteSshCleaner.cleanHistoryDuration": {
           "type": "number",
           "default": 0,
-		  "minimum": 0,
+          "minimum": 0,
           "description": "%configuration.cleanHistoryDuration%"
         },
         "remoteSshCleaner.checkOnStartup": {
@@ -89,14 +116,5 @@
         }
       }
     }
-  },
-  "scripts": {
-    "package": "vsce package"
-  },
-  "devDependencies": {
-    "@vscode/vsce": "^4.1.0"
-  },
-  "dependencies": {
-    "@draconides/format": "^1.0.3"
   }
 }
